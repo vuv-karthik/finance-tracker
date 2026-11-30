@@ -18,7 +18,7 @@ export async function readStatement(f: File, password?: string): Promise<unknown
   }
   if (/\.xlsx?$/.test(name)) {
     // Older .xls files (and the HTML-in-.xls some banks send).
-    const XLSX = await import("xlsx");
+    const XLSX = await import("@e965/xlsx");
     const wb = XLSX.read(await f.arrayBuffer(), { type: "array", cellDates: true });
     return XLSX.utils.sheet_to_json<unknown[]>(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: "" });
   }
